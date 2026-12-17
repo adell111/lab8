@@ -24,15 +24,24 @@ def is_palindrome(text: str) -> bool:
 
 def binary_search(arr: list, target: int, left: int = 0, right: int = None) -> int:
     """Ищет индекс элемента в отсортированном списке."""
+
+    # При первом запуске функции правая граница не задана — устанавливаем её на последний элемент списка
     if right is None:
         right = len(arr) - 1
+
+    # Базовый случай рекурсии: если левая граница перешла за правую, элемент не найден
     if left > right:
         return -1
+
+   
     mid = (left + right) // 2
+    # Если средний элемент равен искомому, возвращаем его индекс
     if arr[mid] == target:
         return mid
+    # Если средний элемент меньше искомого, продолжаем поиск в правой половине списка
     if arr[mid] < target:
         return binary_search(arr, target, mid + 1, right)
+    # Иначе (если средний элемент больше искомого) ищем в левой половине списка
     return binary_search(arr, target, left, mid - 1)
 
 
