@@ -3,7 +3,7 @@
 def gcd(a: int, b: int):
     """НОД двух чисел (алгоритм Евклида)"""
     while b != 0:
-        a, b = a % b
+        a, b = b, a % b
     return a
 
 def lcm(a: int, b: int):
@@ -31,3 +31,4 @@ def divide(a: float, b: float) -> float:
 def power(a: float, b: float) -> float:
     """Возводит число a в степень b."""
     return a ** b
+

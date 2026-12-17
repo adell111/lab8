@@ -20,7 +20,7 @@ def power_iterative(base: float, exp: int) -> float:
         result *= base
     return result
 
-
+# Сравнение (делал AI, я просмотрел)
 def compare_power(base: float = 2, exp: int = 200, number: int = 10000) -> None:
     """Сравнивает производительность трёх способов возведения в степень."""
     t_rec = timeit.timeit(lambda: power_recursive(base, exp), number=number)
